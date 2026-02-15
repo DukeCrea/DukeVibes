@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DukeVibes — Automatiza tus Redes con IA</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050508;--surface:#0c0c14;--card:#111119;--accent:#6C5CE7;--accent2:#a29bfe;--cyan:#00cec9;--green:#00b894;--orange:#e17055;--pink:#fd79a8;--text:#eeeef5;--muted:#7f8c9b;--dim:#3d3d56}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Outfit',system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
+body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0}
+.container{max-width:1100px;margin:0 auto;padding:0 2rem;position:relative;z-index:1}
+
+nav{position:fixed;top:0;width:100%;padding:1.2rem 2rem;display:flex;justify-content:space-between;align-items:center;z-index:100;backdrop-filter:blur(20px);background:rgba(5,5,8,0.8);border-bottom:1px solid rgba(255,255,255,0.03)}
+.logo{font-weight:900;font-size:1.2rem;letter-spacing:-0.5px}.logo span{color:var(--accent2)}
+nav a{color:var(--muted);text-decoration:none;font-size:0.9rem;font-weight:500;transition:color 0.3s}nav a:hover{color:var(--text)}
+.nav-links{display:flex;gap:2rem;align-items:center}
+.nav-cta{background:var(--accent);color:#fff!important;padding:8px 20px;border-radius:50px;font-weight:600;font-size:0.85rem;transition:all 0.3s}.nav-cta:hover{background:var(--accent2);color:#000!important;transform:translateY(-2px)}
+
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:6rem 2rem 4rem;position:relative}
+.hero-glow{position:absolute;width:700px;height:700px;background:radial-gradient(circle,var(--accent) 0%,transparent 65%);opacity:0.07;top:-200px;left:50%;transform:translateX(-50%);border-radius:50%;filter:blur(60px)}
+.hero-content{position:relative;z-index:1}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(108,92,231,0.12);border:1px solid rgba(108,92,231,0.25);border-radius:50px;padding:7px 18px;font-size:0.8rem;color:var(--accent2);font-weight:600;margin-bottom:2rem;animation:fadeUp 0.6s ease both}
+.pill-dot{width:6px;height:6px;background:var(--green);border-radius:50%;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+.hero h1{font-size:clamp(2.8rem,6.5vw,5rem);font-weight:900;line-height:1.05;letter-spacing:-2px;margin-bottom:1.5rem;animation:fadeUp 0.6s ease 0.1s both}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--accent2),var(--cyan),var(--green));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero-desc{font-size:1.2rem;color:var(--muted);max-width:580px;margin:0 auto 2.5rem;animation:fadeUp 0.6s ease 0.2s both}
+.hero-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fadeUp 0.6s ease 0.3s both}
+.btn{padding:14px 32px;border-radius:14px;font-family:inherit;font-size:0.95rem;font-weight:700;cursor:pointer;text-decoration:none;transition:all 0.3s;border:none;display:inline-flex;align-items:center;gap:8px}
+.btn-main{background:var(--accent);color:#fff;box-shadow:0 4px 25px rgba(108,92,231,0.35)}.btn-main:hover{background:var(--accent2);color:#000;transform:translateY(-3px);box-shadow:0 8px 35px rgba(108,92,231,0.5)}
+.btn-ghost{background:rgba(255,255,255,0.04);color:var(--text);border:1px solid var(--dim)}.btn-ghost:hover{border-color:var(--accent);color:var(--accent2);transform:translateY(-3px)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+
+.proof-bar{display:flex;justify-content:center;gap:3.5rem;padding:2.5rem 2rem;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,0.04)}
+.proof-item{text-align:center}.proof-num{font-family:'JetBrains Mono',monospace;font-size:2.2rem;font-weight:700;color:var(--cyan)}.proof-label{font-size:0.8rem;color:var(--muted);margin-top:2px;font-weight:500}
+
+section{padding:5rem 0}
+.tag{font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--accent2);letter-spacing:3px;text-transform:uppercase;margin-bottom:0.8rem;display:block}
+.title{font-size:clamp(2rem,4vw,3rem);font-weight:900;letter-spacing:-1px;margin-bottom:0.8rem;line-height:1.1}
+.subtitle{font-size:1.05rem;color:var(--muted);max-width:600px;line-height:1.7;margin-bottom:3rem}
+
+.ind-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0.8rem}
+.ind{background:var(--card);border-radius:14px;padding:1.2rem 0.8rem;text-align:center;border:1px solid rgba(255,255,255,0.03);transition:all 0.3s}.ind:hover{border-color:var(--accent);transform:translateY(-4px)}
+.ind-icon{font-size:2rem;margin-bottom:0.5rem;display:block}.ind h4{font-size:0.85rem;font-weight:700}.ind p{font-size:0.7rem;color:var(--muted);line-height:1.4;margin-top:0.2rem}
+
+.pain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.pain{background:var(--card);border-radius:20px;padding:2rem;border:1px solid rgba(255,255,255,0.04);transition:all 0.4s;position:relative;overflow:hidden}.pain:hover{transform:translateY(-6px);border-color:rgba(225,112,85,0.3)}
+.pain-emoji{font-size:2.2rem;margin-bottom:1rem;display:block}.pain h3{font-size:1.1rem;font-weight:700;margin-bottom:0.4rem}.pain p{color:var(--muted);font-size:0.9rem;line-height:1.6}
+.pain-stripe{position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--orange),var(--pink));opacity:0;transition:opacity 0.3s}.pain:hover .pain-stripe{opacity:1}
+
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem}
+.step{background:var(--card);border-radius:20px;padding:1.8rem 1.3rem;text-align:center;border:1px solid rgba(255,255,255,0.04);transition:all 0.4s}.step:hover{transform:translateY(-6px);border-color:rgba(108,92,231,0.3)}
+.step-num{font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--accent2);font-weight:700;margin-bottom:0.7rem;letter-spacing:2px}
+.step-icon{font-size:2rem;margin-bottom:0.8rem;display:block}.step h3{font-size:0.95rem;font-weight:700;margin-bottom:0.3rem}.step p{color:var(--muted);font-size:0.8rem;line-height:1.5}
+
+.compare{display:grid;grid-template-columns:1fr 50px 1fr;gap:0;align-items:stretch;margin:2.5rem 0}
+.compare-col{background:var(--card);border-radius:20px;padding:2rem;border:1px solid rgba(255,255,255,0.04)}
+.compare-col.old{border-color:rgba(253,121,168,0.15)}.compare-col.new{border-color:rgba(0,206,201,0.15)}
+.compare-mid{display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--dim);font-size:1rem}
+.compare-head{font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-bottom:1.2rem}
+.compare-col.old .compare-head{color:var(--pink)}.compare-col.new .compare-head{color:var(--cyan)}
+.compare-row{display:flex;justify-content:space-between;padding:9px 0;font-size:0.88rem;border-bottom:1px solid rgba(255,255,255,0.03)}
+.compare-row span:last-child{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:0.82rem}
+.compare-col.old .compare-row span:last-child{color:var(--pink)}.compare-col.new .compare-row span:last-child{color:var(--cyan)}
+
+.savings-box{background:linear-gradient(135deg,rgba(0,206,201,0.06),rgba(108,92,231,0.08));border:1px solid rgba(0,206,201,0.2);border-radius:20px;padding:2.5rem;text-align:center;margin:2rem 0}
+.savings-label{font-size:0.9rem;color:var(--muted)}.savings-amount{font-family:'JetBrains Mono',monospace;font-size:3.5rem;font-weight:700;color:var(--green);line-height:1.1;margin:0.3rem 0}.savings-note{font-size:0.9rem;color:var(--muted)}
+
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.pkg{background:var(--card);border-radius:24px;padding:2.5rem 2rem;border:1px solid rgba(255,255,255,0.04);transition:all 0.4s;position:relative;display:flex;flex-direction:column}.pkg:hover{transform:translateY(-8px)}
+.pkg.hot{border-color:var(--accent);box-shadow:0 0 80px rgba(108,92,231,0.08)}
+.pkg.hot::before{content:'⚡ MÁS POPULAR';position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--accent),var(--cyan));color:#000;font-size:0.65rem;font-weight:800;padding:5px 16px;border-radius:50px;letter-spacing:1.5px;white-space:nowrap}
+.pkg-name{font-size:0.9rem;font-weight:600;color:var(--muted);margin-bottom:0.8rem;text-transform:uppercase;letter-spacing:1px}
+.pkg-setup{font-family:'JetBrains Mono',monospace;font-size:2.5rem;font-weight:700;line-height:1}.pkg.hot .pkg-setup{color:var(--accent2)}
+.pkg-setup-label{font-size:0.8rem;color:var(--muted);margin-bottom:0.8rem}
+.pkg-monthly{display:block;background:rgba(0,184,148,0.1);border:1px solid rgba(0,184,148,0.25);color:var(--green);font-family:'JetBrains Mono',monospace;font-weight:700;font-size:1.1rem;padding:10px 0;border-radius:12px;text-align:center;margin-bottom:1.5rem}
+.pkg-features{list-style:none;flex:1}.pkg-features li{padding:7px 0;font-size:0.9rem;color:var(--muted);display:flex;align-items:center;gap:8px}.pkg-features li::before{content:'✓';color:var(--green);font-weight:700;font-size:0.8rem;flex-shrink:0}
+.pkg-btn{display:block;text-align:center;padding:14px;border-radius:14px;font-weight:700;font-size:0.9rem;text-decoration:none;margin-top:1.5rem;transition:all 0.3s;font-family:inherit}
+.pkg .pkg-btn{background:rgba(255,255,255,0.05);color:var(--text);border:1px solid var(--dim)}.pkg .pkg-btn:hover{border-color:var(--accent);color:var(--accent2)}
+.pkg.hot .pkg-btn{background:var(--accent);color:#fff;border:none}.pkg.hot .pkg-btn:hover{background:var(--accent2);color:#000;transform:translateY(-2px)}
+
+.faq-list{max-width:700px}.faq{border-bottom:1px solid rgba(255,255,255,0.04);padding:1.3rem 0}
+.faq-q{font-weight:700;font-size:1rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center}.faq-q::after{content:'+';font-family:'JetBrains Mono',monospace;color:var(--accent2);font-size:1.2rem;transition:transform 0.3s}
+.faq.open .faq-q::after{content:'−'}.faq-a{color:var(--muted);font-size:0.9rem;line-height:1.7;max-height:0;overflow:hidden;transition:max-height 0.4s ease,margin 0.3s}.faq.open .faq-a{max-height:200px;margin-top:0.7rem}
+
+.final-cta{text-align:center;padding:6rem 2rem;position:relative}
+.final-cta .glow{position:absolute;width:600px;height:600px;background:radial-gradient(circle,var(--accent) 0%,transparent 65%);opacity:0.05;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;filter:blur(80px)}
+.urgency-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(253,121,168,0.1);border:1px solid rgba(253,121,168,0.25);color:var(--pink);padding:9px 22px;border-radius:50px;font-weight:700;font-size:0.85rem;margin-bottom:2rem}
+.final-cta h2{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-1px;margin-bottom:1rem}
+.final-cta p{font-size:1.1rem;color:var(--muted);max-width:480px;margin:0 auto 2rem}
+
+footer{text-align:center;padding:2rem;border-top:1px solid rgba(255,255,255,0.03);color:var(--dim);font-size:0.8rem}
+.reveal{opacity:0;transform:translateY(35px);transition:all 0.7s cubic-bezier(0.16,1,0.3,1)}.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:900px){.pain-grid,.pricing-grid{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}.steps .step:last-child{grid-column:span 2}.compare{grid-template-columns:1fr;gap:1rem}.compare-mid{display:none}.nav-links{display:none}.proof-bar{gap:2rem}.proof-num{font-size:1.8rem}}
+@media(max-width:500px){.steps{grid-template-columns:1fr}.steps .step:last-child{grid-column:span 1}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Duke<span>Vibes</span></div>
+  <div class="nav-links">
+    <a href="#como">Cómo Funciona</a>
+    <a href="#precios">Precios</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contacto" class="nav-cta">📲 WhatsApp</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="pill"><span class="pill-dot"></span> Automatización con IA para negocios</div>
+    <h1>Publica en redes<br><em>en 30 segundos</em></h1>
+    <p class="hero-desc">Un bot con Inteligencia Artificial que publica en Facebook e Instagram al mismo tiempo. Sin community manager. Sin perder horas.</p>
+    <div class="hero-actions">
+      <a href="#precios" class="btn btn-main">Ver precios →</a>
+      <a href="#como" class="btn btn-ghost">¿Cómo funciona?</a>
+    </div>
+  </div>
+</section>
+
+<div class="proof-bar">
+  <div class="proof-item"><div class="proof-num">30s</div><div class="proof-label">por publicación</div></div>
+  <div class="proof-item"><div class="proof-num">2</div><div class="proof-label">redes a la vez</div></div>
+  <div class="proof-item"><div class="proof-num">IA</div><div class="proof-label">escribe el copy</div></div>
+  <div class="proof-item"><div class="proof-num">24/7</div><div class="proof-label">programa y olvídate</div></div>
+</div>
+
+<section><div class="container">
+  <div class="reveal"><span class="tag">PARA TU INDUSTRIA</span><h2 class="title">Para cualquier negocio que<br>publique en redes todos los días</h2></div>
+  <div class="ind-grid">
+    <div class="ind reveal"><span class="ind-icon">🚗</span><h4>Concesionarios</h4><p>Cada carro nuevo al instante</p></div>
+    <div class="ind reveal"><span class="ind-icon">🏠</span><h4>Inmobiliarias</h4><p>Propiedades en segundos</p></div>
+    <div class="ind reveal"><span class="ind-icon">🍽️</span><h4>Restaurantes</h4><p>Menú y promos automáticas</p></div>
+    <div class="ind reveal"><span class="ind-icon">🏋️</span><h4>Gimnasios</h4><p>Clases y transformaciones</p></div>
+    <div class="ind reveal"><span class="ind-icon">💇</span><h4>Salones</h4><p>Trabajos y promos</p></div>
+    <div class="ind reveal"><span class="ind-icon">🛒</span><h4>Tiendas</h4><p>Productos al instante</p></div>
+    <div class="ind reveal"><span class="ind-icon">🏨</span><h4>Hoteles</h4><p>Disponibilidad y ofertas</p></div>
+    <div class="ind reveal"><span class="ind-icon">🔧</span><h4>Talleres</h4><p>Antes y después</p></div>
+  </div>
+</div></section>
+
+<section><div class="container">
+  <div class="reveal"><span class="tag">EL PROBLEMA</span><h2 class="title">Publicar en redes te está<br>robando el día</h2><p class="subtitle">Foto, texto, hashtags, subir a Facebook, repetir en Instagram... todos los días. Es agotador.</p></div>
+  <div class="pain-grid">
+    <div class="pain reveal"><div class="pain-stripe"></div><span class="pain-emoji">⏰</span><h3>2-3 horas diarias</h3><p>Tiempo que podrías usar para vender, atender clientes o descansar.</p></div>
+    <div class="pain reveal"><div class="pain-stripe"></div><span class="pain-emoji">😤</span><h3>Bloqueo creativo</h3><p>Después del tercer post, ya no sabes qué escribir. La creatividad se agota.</p></div>
+    <div class="pain reveal"><div class="pain-stripe"></div><span class="pain-emoji">💸</span><h3>$300-800/mes en CM</h3><p>O pagas un community manager o lo haces tú y descuidas tu negocio.</p></div>
+  </div>
+</div></section>
+
+<section id="como"><div class="container">
+  <div class="reveal"><span class="tag">LA SOLUCIÓN</span><h2 class="title">5 pasos. 30 segundos.</h2><p class="subtitle">Todo desde Telegram. Más fácil que subir un estado de WhatsApp.</p></div>
+  <div class="steps">
+    <div class="step reveal"><div class="step-num">PASO 01</div><span class="step-icon">📸</span><h3>Manda la foto</h3><p>Envía la foto o video al bot en Telegram</p></div>
+    <div class="step reveal"><div class="step-num">PASO 02</div><span class="step-icon">✏️</span><h3>Describe</h3><p>"Toyota Prado 2023, $56,699" — con eso basta</p></div>
+    <div class="step reveal"><div class="step-num">PASO 03</div><span class="step-icon">🤖</span><h3>La IA escribe</h3><p>3 opciones de copy profesional con emojis y hashtags</p></div>
+    <div class="step reveal"><div class="step-num">PASO 04</div><span class="step-icon">🚀</span><h3>Publica</h3><p>Facebook e Instagram al mismo tiempo con 1 toque</p></div>
+    <div class="step reveal"><div class="step-num">PASO 05</div><span class="step-icon">⏰</span><h3>O programa</h3><p>Horarios óptimos automáticos para máximo alcance</p></div>
+  </div>
+</div></section>
+
+<section><div class="container">
+  <div class="reveal"><span class="tag">LA DIFERENCIA</span><h2 class="title">Antes vs Después</h2></div>
+  <div class="compare reveal">
+    <div class="compare-col old">
+      <div class="compare-head">❌ SIN DUKEVIBES</div>
+      <div class="compare-row"><span>Tiempo por post</span><span>15-20 min</span></div>
+      <div class="compare-row"><span>5 posts al día</span><span>2 horas</span></div>
+      <div class="compare-row"><span>Al mes</span><span>40-60 hrs</span></div>
+      <div class="compare-row"><span>Community Manager</span><span>$500/mes</span></div>
+      <div class="compare-row"><span>Calidad del copy</span><span>Variable</span></div>
+      <div class="compare-row"><span>Consistencia</span><span>Irregular</span></div>
+    </div>
+    <div class="compare-mid">VS</div>
+    <div class="compare-col new">
+      <div class="compare-head">✅ CON DUKEVIBES</div>
+      <div class="compare-row"><span>Tiempo por post</span><span>30 seg</span></div>
+      <div class="compare-row"><span>5 posts al día</span><span>5 min</span></div>
+      <div class="compare-row"><span>Al mes</span><span>2-3 hrs</span></div>
+      <div class="compare-row"><span>Tu inversión</span><span>$99/mes</span></div>
+      <div class="compare-row"><span>Calidad del copy</span><span>IA Pro</span></div>
+      <div class="compare-row"><span>Consistencia</span><span>24/7</span></div>
+    </div>
+  </div>
+  <div class="savings-box reveal">
+    <div class="savings-label">Ahorro mensual estimado</div>
+    <div class="savings-amount">$400+</div>
+    <div class="savings-note">entre tiempo ahorrado y costo de CM que ya no necesitas</div>
+  </div>
+</div></section>
+
+<section id="precios"><div class="container">
+  <div class="reveal"><span class="tag">INVERSIÓN</span><h2 class="title">Precios claros. Sin sorpresas.</h2><p class="subtitle">Configuración rápida + servicio mensual. Se paga solo desde el primer mes.</p></div>
+  <div class="pricing-grid">
+    <div class="pkg reveal">
+      <div class="pkg-name">Starter</div>
+      <div class="pkg-setup">$150</div>
+      <div class="pkg-setup-label">configuración única</div>
+      <div class="pkg-monthly">+ $59/mes servicio</div>
+      <ul class="pkg-features">
+        <li>Bot de Telegram personalizado</li>
+        <li>Publicación en Facebook</li>
+        <li>Publicación en Instagram</li>
+        <li>Posts + Historias</li>
+        <li>Soporte 7 días post-config</li>
+      </ul>
+      <a href="#contacto" class="pkg-btn">Empezar →</a>
+    </div>
+    <div class="pkg hot reveal">
+      <div class="pkg-name">Pro</div>
+      <div class="pkg-setup">$200</div>
+      <div class="pkg-setup-label">configuración única</div>
+      <div class="pkg-monthly">+ $99/mes servicio</div>
+      <ul class="pkg-features">
+        <li>Todo lo del Starter</li>
+        <li>Copy automático con IA</li>
+        <li>3 opciones de texto por post</li>
+        <li>Programación en horarios óptimos</li>
+        <li>Posts + Historias + Reels</li>
+        <li>Soporte prioritario continuo</li>
+        <li>Renovación de tokens incluida</li>
+      </ul>
+      <a href="#contacto" class="pkg-btn">Elegir Pro →</a>
+    </div>
+    <div class="pkg reveal">
+      <div class="pkg-name">Business</div>
+      <div class="pkg-setup">$350</div>
+      <div class="pkg-setup-label">configuración única</div>
+      <div class="pkg-monthly">+ $149/mes servicio</div>
+      <ul class="pkg-features">
+        <li>Todo lo del Pro</li>
+        <li>Conexión con tu página web</li>
+        <li>Publicación 100% automática</li>
+        <li>Múltiples usuarios en el bot</li>
+        <li>Soporte ilimitado por WhatsApp</li>
+        <li>Capacitación personalizada</li>
+      </ul>
+      <a href="#contacto" class="pkg-btn">Empezar →</a>
+    </div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="container">
+  <div class="reveal"><span class="tag">PREGUNTAS FRECUENTES</span><h2 class="title">¿Dudas?</h2></div>
+  <div class="faq-list">
+    <div class="faq open reveal"><div class="faq-q">¿Necesito saber de tecnología?</div><div class="faq-a">No. Si sabes mandar fotos por WhatsApp, sabes usar el bot. Es igual de fácil.</div></div>
+    <div class="faq reveal"><div class="faq-q">¿Publica en Facebook e Instagram a la vez?</div><div class="faq-a">Sí. Con un solo toque publicas en ambas redes simultáneamente. También puedes elegir solo una.</div></div>
+    <div class="faq reveal"><div class="faq-q">¿Puedo cancelar cuando quiera?</div><div class="faq-a">Sí. Sin contratos de permanencia, sin penalidades. Cancelas y listo.</div></div>
+    <div class="faq reveal"><div class="faq-q">¿La IA escribe bien en español?</div><div class="faq-a">Sí. Usa IA avanzada que genera textos creativos, naturales, con emojis y hashtags relevantes para tu negocio.</div></div>
+    <div class="faq reveal"><div class="faq-q">¿Puedo editar lo que escribe la IA?</div><div class="faq-a">Claro. Te da 3 opciones: eliges una, la editas, o escribes tu propio texto. Siempre tienes control total.</div></div>
+    <div class="faq reveal"><div class="faq-q">¿Cuánto tarda la configuración?</div><div class="faq-a">El mismo día. En menos de 2 horas tienes tu bot listo y publicando.</div></div>
+    <div class="faq reveal"><div class="faq-q">¿Qué incluye el pago mensual?</div><div class="faq-a">Hosting del bot 24/7, renovación de tokens de acceso, soporte técnico, actualizaciones y monitoreo. Tú solo te preocupas por enviar las fotos.</div></div>
+  </div>
+</div></section>
+
+<section class="final-cta" id="contacto">
+  <div class="glow"></div>
+  <div class="reveal" style="position:relative;z-index:1">
+    <div class="urgency-pill">🔥 Precio de lanzamiento — Solo por tiempo limitado</div>
+    <h2>¿Listo para automatizar<br>tus redes?</h2>
+    <p>Escríbeme y te hago una demo en vivo con tu propio negocio. Sin compromiso.</p>
+    <a href="#" class="btn btn-main" style="font-size:1.1rem;padding:16px 40px">📲 Escríbeme al WhatsApp</a>
+  </div>
+</section>
+
+<footer>DukeVibes — Automatización de Redes Sociales con IA — Panamá 2026</footer>
+
+<script>
+const o=new IntersectionObserver(e=>{e.forEach((e,i)=>{e.isIntersecting&&setTimeout(()=>e.target.classList.add('visible'),i*60)})},{threshold:.08,rootMargin:'0px 0px -40px 0px'});document.querySelectorAll('.reveal').forEach(e=>o.observe(e));document.querySelectorAll('.faq-q').forEach(q=>{q.addEventListener('click',()=>{q.parentElement.classList.toggle('open')})});
+</script>
+</body>
+</html>
